@@ -1,9 +1,3 @@
-
-/* =========================================
-   PART 1: ROOT VARIABLES AND MAIN LAYOUT
-========================================= */
-
-/* Define reusable color variables */
 :root {
   --brand-dark: #17202a;
   --brand-darker: #0f161d;
@@ -13,24 +7,20 @@
   --card-border: #e2e8f0;
 }
 
-/* Set default font and text color */
 body {
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color: #1e293b;
 }
 
-/* Main page background */
 .bg-surface {
   background-color: var(--surface-bg);
 }
 
-/* Website header styling */
 .site-header {
   background-color: var(--brand-dark);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Website logo icon */
 .brand-icon {
   width: 36px;
   height: 36px;
@@ -39,47 +29,31 @@ body {
   font-size: 1.1rem;
 }
 
-/* Hero section background */
 .hero-section {
-  background: linear-gradient(
-    135deg,
-    #fffbeb 0%,
-    #fef3c7 35%,
-    #f8fafc 100%
-  );
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 35%, #f8fafc 100%);
   border-bottom: 1px solid var(--card-border);
 }
 
-/* Hero heading font and color */
 .hero-title {
   font-family: "Playfair Display", Georgia, serif;
   color: var(--brand-dark);
   letter-spacing: -0.02em;
 }
 
-/* Search form card */
 .search-card {
   background-color: #ffffff;
 }
 
-
-/* =========================================
-   PART 2: BUTTONS, FORMS AND MEAL CARDS
-========================================= */
-
-/* Accent text color */
 .text-accent {
   color: var(--brand-accent);
 }
 
-/* Main search button */
 .btn-accent {
   background-color: var(--brand-accent);
   border-color: var(--brand-accent);
   color: #ffffff;
 }
 
-/* Search button hover and focus effects */
 .btn-accent:hover,
 .btn-accent:focus {
   background-color: var(--brand-accent-hover);
@@ -87,19 +61,17 @@ body {
   color: #ffffff;
 }
 
-/* Change input border when focused */
 .form-control:focus {
   border-color: var(--brand-accent);
   box-shadow: 0 0 0 0.25rem rgba(217, 119, 6, 0.2);
 }
 
-/* Dashed border utility class */
 .border-dashed {
   border-style: dashed !important;
   border-color: #cbd5e1 !important;
 }
 
-/* Main meal card design */
+/* Meal Card Styling */
 .meal-card {
   border: 1px solid var(--card-border);
   border-radius: 1rem;
@@ -108,13 +80,11 @@ body {
   background-color: #ffffff;
 }
 
-/* Card hover animation */
 .meal-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1) !important;
 }
 
-/* Meal image container */
 .meal-thumb-wrapper {
   position: relative;
   height: 220px;
@@ -122,7 +92,6 @@ body {
   background-color: #e2e8f0;
 }
 
-/* Meal image size and display */
 .meal-thumb {
   width: 100%;
   height: 100%;
@@ -130,12 +99,10 @@ body {
   transition: transform 0.35s ease;
 }
 
-/* Zoom image on card hover */
 .meal-card:hover .meal-thumb {
   transform: scale(1.04);
 }
 
-/* Meal ID badge on image */
 .meal-id-badge {
   position: absolute;
   top: 12px;
@@ -149,13 +116,6 @@ body {
   backdrop-filter: blur(4px);
 }
 
-
-
-/* =========================================
-   PART 3: MEAL DETAILS AND FOOTER
-========================================= */
-
-/* Meal title styling */
 .meal-title {
   font-family: "Playfair Display", Georgia, serif;
   color: var(--brand-dark);
@@ -163,7 +123,6 @@ body {
   line-height: 1.3;
 }
 
-/* Meal information section */
 .meal-meta-list {
   font-size: 0.88rem;
   background-color: #f8fafc;
@@ -172,7 +131,6 @@ body {
   padding: 0.65rem 0.85rem;
 }
 
-/* Cooking instructions container */
 .meal-instructions-box {
   font-size: 0.9rem;
   line-height: 1.6;
@@ -186,24 +144,20 @@ body {
   white-space: pre-line;
 }
 
-/* Customize scrollbar width */
 .meal-instructions-box::-webkit-scrollbar {
   width: 6px;
 }
 
-/* Customize scrollbar color */
 .meal-instructions-box::-webkit-scrollbar-thumb {
   background-color: #d97706;
   border-radius: 999px;
 }
 
-/* Website footer background */
 .site-footer {
   background-color: var(--brand-darker);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Muted text inside footer */
 .text-light-muted {
   color: #94a3b8;
 }
