@@ -61,3 +61,90 @@ body {
 .search-card {
   background-color: #ffffff;
 }
+
+
+/* =========================================
+   PART 2: BUTTONS, FORMS AND MEAL CARDS
+========================================= */
+
+/* Accent text color */
+.text-accent {
+  color: var(--brand-accent);
+}
+
+/* Main search button */
+.btn-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
+}
+
+/* Search button hover and focus effects */
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+  color: #ffffff;
+}
+
+/* Change input border when focused */
+.form-control:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 0.25rem rgba(217, 119, 6, 0.2);
+}
+
+/* Dashed border utility class */
+.border-dashed {
+  border-style: dashed !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Main meal card design */
+.meal-card {
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  background-color: #ffffff;
+}
+
+/* Card hover animation */
+.meal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Meal image container */
+.meal-thumb-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+/* Meal image size and display */
+.meal-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+/* Zoom image on card hover */
+.meal-card:hover .meal-thumb {
+  transform: scale(1.04);
+}
+
+/* Meal ID badge on image */
+.meal-id-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
