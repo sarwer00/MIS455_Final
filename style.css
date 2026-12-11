@@ -1,0 +1,63 @@
+
+/* =========================================
+   PART 1: ROOT VARIABLES AND MAIN LAYOUT
+========================================= */
+
+/* Define reusable color variables */
+:root {
+  --brand-dark: #17202a;
+  --brand-darker: #0f161d;
+  --brand-accent: #d97706;
+  --brand-accent-hover: #b45309;
+  --surface-bg: #f8fafc;
+  --card-border: #e2e8f0;
+}
+
+/* Set default font and text color */
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+/* Main page background */
+.bg-surface {
+  background-color: var(--surface-bg);
+}
+
+/* Website header styling */
+.site-header {
+  background-color: var(--brand-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Website logo icon */
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background-color: var(--brand-accent);
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+/* Hero section background */
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    #fffbeb 0%,
+    #fef3c7 35%,
+    #f8fafc 100%
+  );
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Hero heading font and color */
+.hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--brand-dark);
+  letter-spacing: -0.02em;
+}
+
+/* Search form card */
+.search-card {
+  background-color: #ffffff;
+}
