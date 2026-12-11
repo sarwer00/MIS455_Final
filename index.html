@@ -1,101 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic HTML configuration -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Website description for search engines -->
   <meta name="description" content="Search meals, recipes, and cooking instructions powered by TheMealDB API." />
-
-  <!-- Website title -->
   <title>MealDB Explorer — Recipe &amp; Meal Search</title>
 
-  <!-- Import Google Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Bootstrap CSS framework -->
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
-
-  <!-- Bootstrap Icons library -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-  <!-- Connect external CSS file -->
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-
-<!-- Main body with Bootstrap flex layout -->
 <body class="d-flex flex-column min-vh-100 bg-surface">
 
-  <!-- ==============================
-       HEADER AND NAVIGATION BAR
-  =============================== -->
+  <!-- Header -->
   <header class="site-header sticky-top shadow-sm">
-
     <nav class="navbar navbar-expand-lg navbar-dark py-3">
       <div class="container">
-
-        <!-- Website logo and brand name -->
         <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top" id="brand-home">
-
           <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
             <i class="bi bi-egg-fried"></i>
           </span>
-
           <span>MealDB Explorer</span>
         </a>
-
-        <!-- Mobile navigation toggle button -->
-        <button class="navbar-toggler border-0" type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-          aria-controls="mainNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation">
-
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-
-        <!-- Navigation menu items -->
         <div class="collapse navbar-collapse" id="mainNavbar">
-
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-
-            <!-- Search section link -->
             <li class="nav-item">
-              <a class="nav-link active" href="#search-section">
-                Search Meals
+              <a class="nav-link active" href="#search-section">Search Meals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#results-section">Results</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.themealdb.com/api.php" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-database me-1"></i>TheMealDB API
               </a>
             </li>
-
-            <!-- Results section link -->
-            <li class="nav-item">
-              <a class="nav-link" href="#results-section">
-                Results
-              </a>
-            </li>
-
-            <!-- External TheMealDB API link -->
-            <li class="nav-item">
-              <a class="nav-link"
-                href="https://www.themealdb.com/api.php"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <i class="bi bi-database me-1"></i>
-                TheMealDB API
-              </a>
-            </li>
-
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
-  <!-- Main content will be added in Part 2 -->
+  <!-- Main Content -->
+  <main id="top" class="flex-grow-1">
+    <!-- Hero & Search Controls -->
+    <section id="search-section" class="hero-section py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9 text-center mb-4">
+            <span class="badge rounded-pill text-bg-warning-subtle text-warning-emphasis px-3 py-2 mb-3 fw-semibold">
+              <i class="bi bi-stars me-1"></i> Powered by TheMealDB Live API
+            </span>
+            <h1 class="display-5 fw-bold hero-title mb-3">
+              Discover Delicious Meals &amp; Step-by-Step Recipes
+            </h1>
+            <p class="lead text-secondary mb-0">
+              Enter any dish, ingredient, or meal keyword below and choose how many results you want to view.
+            </p>
+          </div>
+
+          <div class="col-lg-10 col-xl-9">
+            <div class="card search-card border-0 shadow-lg rounded-4">
+              <div class="card-body p-4 p-md-4">
+                <form id="meal-search-form" novalidate>
+                  <div class="row g-3 align-items-end">
+                    <!-- Meal Search Input -->
+                    <div class="col-md-6">
+                      <label for="search-input" class="form-label fw-semibold text-dark">
+                        <i class="bi bi-search me-1 text-accent"></i> Search for a Meal
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="search-input"
+                        name="search"
+                        placeholder="e.g. Chicken, Arrabiata, Pasta, Curry..."
+                        autocomplete="off"
+                        required
+                      />
+                    </div>
+
+                    <!-- Result Count Input (4b) -->
+                    <div class="col-md-4">
+                      <label for="result-limit" class="form-label fw-semibold text-dark">
+                        <i class="bi bi-list-ol me-1 text-accent"></i> How many results do you want to see?
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control form-control-lg"
+                        id="result-limit"
+                        name="limit"
+                        min="1"
+                        max="50"
+                        value="6"
+                        placeholder="e.g. 6"
+                        required
+                      />
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-md-2 d-grid">
+                      <button type="submit" id="search-btn" class="btn btn-accent btn-lg fw-semibold">
+                        <i class="bi bi-search me-1"></i> Search
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Quick Sample Search Chips -->
+                  <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-2 border-top">
+                    <span class="small text-secondary fw-medium me-1">Try searching:</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-search-btn" data-query="Chicken">Chicken</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-search-btn" data-query="Arrabiata">Arrabiata</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-search-btn" data-query="Beef">Beef</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-search-btn" data-query="Curry">Curry</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-search-btn" data-query="Cake">Cake</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="py-5">
+      <div class="container">
+        <!-- Alert / Feedback Message -->
+        <div id="alert-box" class="alert d-none rounded-3 shadow-sm mb-4" role="alert"></div>
+
+        <!-- Status Summary Bar -->
+        <div id="status-banner" class="d-none d-flex flex-wrap justify-content-between align-items-center gap-2 bg-white border rounded-3 px-4 py-3 mb-4 shadow-sm">
+          <div>
+            <h2 class="h5 fw-bold mb-0" id="results-heading">Search Results</h2>
+            <p class="small text-secondary mb-0" id="results-subtitle"></p>
+          </div>
+          <span class="badge text-bg-dark rounded-pill px-3 py-2" id="results-count-badge"></span>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading-spinner" class="d-none text-center py-5">
+          <div class="spinner-border text-accent" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Searching meals...</span>
+          </div>
+          <p class="mt-3 text-secondary fw-medium">Fetching recipes from TheMealDB...</p>
+        </div>
+
+        <!-- Empty Initial State -->
+        <div id="initial-state" class="text-center py-5 px-3 bg-white rounded-4 border border-dashed">
+          <div class="display-4 text-accent mb-3">
+            <i class="bi bi-journal-richtext"></i>
+          </div>
+          <h2 class="h4 fw-bold mb-2">Ready to Cook Something Great?</h2>
+          <p class="text-secondary mb-0 mx-auto" style="max-width: 520px;">
+            Type a meal name above, enter how many results you would like to view, and click <strong>Search</strong> to explore matching recipes.
+          </p>
+        </div>
+
+        <!-- Meal Cards Grid -->
+        <div id="results-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+
+        <!-- SHOW ALL Button Container -->
+        <div id="show-all-wrapper" class="d-none text-center mt-5">
+          <button type="button" id="show-all-btn" class="btn btn-dark btn-lg px-5 py-3 rounded-pill shadow fw-semibold">
+            <i class="bi bi-grid-3x3-gap-fill me-2"></i> SHOW ALL
+          </button>
+          <p id="remaining-count-text" class="small text-secondary mt-2 mb-0"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer text-light py-4 mt-auto">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 fw-bold mb-1">
+            <i class="bi bi-egg-fried text-warning"></i>
+            <span>MealDB Explorer</span>
+          </div>
+          <p class="small text-light-muted mb-0">
+            Recipe search web application powered by TheMealDB JSON API.
+          </p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="small text-light-muted mb-1">
+            API Endpoint: <code class="text-warning">themealdb.com/api/json/v1/1/search.php</code>
+          </p>
+          <p class="small text-light-muted mb-0">
+            &copy; <span id="footer-year">2026</span> MealDB Explorer. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Application Script -->
+  <script src="js/app.js"></script>
 </body>
 </html>
